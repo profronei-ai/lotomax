@@ -38,7 +38,7 @@ python main.py
 
 ```
 lotomax/
-├── main.py                 # 🎯 Ponto de entrada do sistema
+├── main.py                 # 🎮 Ponto de entrada do sistema
 ├── src/
 │   ├── __init__.py
 │   ├── motor_estatistico.py    # ⚙️ Motor de cálculos estatísticos
