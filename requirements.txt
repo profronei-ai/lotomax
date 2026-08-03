@@ -1,0 +1,9 @@
+# LOTOMAX AI v23.0 - Dependências de Projeto
+# Este projeto usa apenas bibliotecas padrão do Python 3.8+
+# Nenhuma dependência externa é necessária!
+
+# Para desenvolvimento e testes (opcional):
+# pytest>=7.0
+# black>=22.0
+# flake8>=4.0
+# mypy>=0.950
