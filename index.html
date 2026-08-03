@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎲 LOTOMAX AI - Sistema de Análise Preditiva</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🎲 LOTOMAX AI v23.0</h1>
+                <p>Sistema de Análise Preditiva e Garimpo de Elite para Lotofácil</p>
+            </div>
+            <nav class="navbar">
+                <button class="nav-btn active" data-module="lotomax">🎲 Lotofácil</button>
+                <button class="nav-btn" data-module="jokes">🎭 Piadas</button>
+                <button class="nav-btn" data-module="sobre">ℹ️ Sobre</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- LOTOMAX Module -->
+            <div id="lotomax" class="module active">
+                <section class="dashboard">
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <h3>🎮 Jogos Gerados</h3>
+                            <p id="jogos-count">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>🏆 No Cofre Elite</h3>
+                            <p id="cofre-count">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>📊 Concursos Registrados</h3>
+                            <p id="concursos-count">6</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>⭐ Score Médio</h3>
+                            <p id="score-avg">--</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="controls">
+                    <h2>🎮 Controles Principais</h2>
+                    <div class="button-grid">
+                        <button class="btn btn-primary" onclick="gerarJogos()">
+                            🎲 Gerar Jogos Aleatórios
+                        </button>
+                        <button class="btn btn-success" onclick="analisarLote()">
+                            📊 Analisar Lote
+                        </button>
+                        <button class="btn btn-info" onclick="mostrarOpcaoMatriz()">
+                            🧮 Matriz Preditiva
+                        </button>
+                        <button class="btn btn-warning" onclick="mostrarOpcaoImpares()">
+                            ⚡ 8 Ímpares Mestres
+                        </button>
+                        <button class="btn btn-danger" onclick="limparLote()">
+                            🗑️ Limpar Lote
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportarJSON()">
+                            💾 Exportar Dados
+                        </button>
+                    </div>
+                </section>
+
+                <section class="input-section">
+                    <h2>📝 Gerar Jogos</h2>
+                    <div class="form-group">
+                        <label for="qtd-jogos">Quantidade de Jogos:</label>
+                        <input type="number" id="qtd-jogos" min="1" max="100" value="5">
+                        <button class="btn btn-primary" onclick="gerarJogosCustomizado()">
+                            Gerar
+                        </button>
+                    </div>
+                </section>
+
+                <section class="results">
+                    <h2>🎯 Jogos Gerados</h2>
+                    <div id="jogos-list" class="jogos-list">
+                        <p class="empty-state">Nenhum jogo gerado ainda. Clique em "Gerar Jogos"!</p>
+                    </div>
+                </section>
+
+                <section class="cofre">
+                    <h2>🏆 Cofre de Elite (13, 14 e 15 pontos)</h2>
+                    <div id="cofre-list" class="cofre-list">
+                        <p class="empty-state">Nenhum jogo no Cofre Elite ainda.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- JOKES Module -->
+            <div id="jokes" class="module">
+                <section class="jokes-dashboard">
+                    <h2>🎭 Gerador de Piadas</h2>
+                    <div class="jokes-stats">
+                        <div class="stat-card">
+                            <h3>😂 Piadas Obtidas</h3>
+                            <p id="piadas-count">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>🌐 APIs Disponíveis</h3>
+                            <p>3</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="jokes-controls">
+                    <h2>🎮 Escolha um Tipo de Piada</h2>
+                    <div class="button-grid">
+                        <button class="btn btn-primary" onclick="obterPiada('oficial')">
+                            😂 Piada Oficial
+                        </button>
+                        <button class="btn btn-success" onclick="obterPiada('jokeapi')">
+                            🤣 JokeAPI
+                        </button>
+                        <button class="btn btn-info" onclick="obterPiada('facts')">
+                            📚 Fatos Aleatórios
+                        </button>
+                        <button class="btn btn-warning" onclick="obterPiada('aleatorio')">
+                            🎲 Aleatória
+                        </button>
+                        <button class="btn btn-secondary" onclick="obterPiadaOffline()">
+                            💾 Do Banco Local
+                        </button>
+                    </div>
+                </section>
+
+                <section class="joke-display">
+                    <h2>🎭 Piada Atual</h2>
+                    <div id="joke-container" class="joke-container">
+                        <p class="empty-state">Clique em um botão acima para obter uma piada!</p>
+                    </div>
+                </section>
+
+                <section class="jokes-history">
+                    <h2>📜 Histórico de Piadas</h2>
+                    <div id="jokes-list" class="jokes-history-list">
+                        <p class="empty-state">Nenhuma piada vista ainda.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- About Module -->
+            <div id="sobre" class="module">
+                <section class="about">
+                    <h2>ℹ️ Sobre o LOTOMAX AI</h2>
+                    <div class="about-content">
+                        <h3>🎯 O que é?</h3>
+                        <p>LOTOMAX AI é um sistema completo de análise preditiva para a Lotofácil, utilizando algoritmos estatísticos avançados e machine learning para gerar e analisar jogos com maior potencial.</p>
+
+                        <h3>📊 Funcionalidades</h3>
+                        <ul>
+                            <li>✅ Geração de jogos com padrões estatísticos ideais</li>
+                            <li>✅ Análise de frequência de dezenas</li>
+                            <li>✅ Score preditivo com base em distribuição gaussiana</li>
+                            <li>✅ Matriz preditiva com dezenas fixas e excluídas</li>
+                            <li>✅ Gerador quântico com triângulos de adjacência</li>
+                            <li>✅ Histórico de piadas integrado</li>
+                        </ul>
+
+                        <h3>🧮 Padrões Analisados</h3>
+                        <ul>
+                            <li><strong>Soma Ideal:</strong> 180 a 210 (71% de ocorrência)</li>
+                            <li><strong>Paridade:</strong> 8 Ímpares / 7 Pares (Ideal)</li>
+                            <li><strong>Primos:</strong> 5 a 6 dezenas</li>
+                            <li><strong>Fibonacci:</strong> 3 a 5 dezenas</li>
+                            <li><strong>Moldura:</strong> 9 a 10 dezenas</li>
+                            <li><strong>Miolo:</strong> 5 a 6 dezenas</li>
+                        </ul>
+
+                        <h3>🎯 Score Preditivo</h3>
+                        <p>Cada jogo recebe uma pontuação de 0-100 baseada em sua conformidade com padrões estatísticos históricos:</p>
+                        <ul>
+                            <li>🟢 80-100: Excelente equilíbrio</li>
+                            <li>🟡 60-79: Bom padrão</li>
+                            <li>🔴 &lt;60: Fora dos padrões</li>
+                        </ul>
+
+                        <h3>⚠️ Disclaimer</h3>
+                        <p><strong>IMPORTANTE:</strong> Loteria é aleatoriedade pura. Este sistema é uma ferramenta educacional e de análise estatística. Não garante ganhos ou prêmios. Use por sua conta e risco.</p>
+
+                        <h3>📝 Versão</h3>
+                        <p><strong>LOTOMAX AI v23.0</strong> | Desenvolvido por profronei-ai</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🎲 LOTOMAX AI v23.0 | ❤️ Desenvolvido por profronei-ai | 📅 2026</p>
+            <p>Análise Estatística para Lotofácil | 🌐 Funciona 100% no Navegador</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
